@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/reviews.css">
 <link rel="stylesheet" href="css/cart.css">
+<!-- NATAL:START --><link rel="stylesheet" href="css/natal.css"><!-- NATAL:END -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -140,6 +141,30 @@
       </video>
     </div>
     <div class="container hero-content">
+      <!-- NATAL:START — banner da campanha (apagar este bloco para o remover) -->
+      <aside class="nt-banner" aria-label="Campanha de Natal">
+        <div class="nt-banner-glow" aria-hidden="true"></div>
+        <span class="nt-hat" aria-hidden="true"></span>
+        <span class="nt-star s1" aria-hidden="true"></span>
+        <span class="nt-star s2" aria-hidden="true"></span>
+        <span class="nt-star s3" aria-hidden="true"></span>
+        <span class="nt-holly" aria-hidden="true"></span>
+        <div class="nt-banner-head">
+          <p class="nt-banner-kicker">Edição especial de Natal</p>
+          <h2 class="nt-banner-title">DEU A LOUCA NO <span class="nt-red">PAI NATAL!</span> 🎅<span class="nt-gold">OS PREÇOS CAÍRAM!</span></h2>
+        </div>
+        <div class="nt-offers">
+          <a class="nt-offer" href="loja.html">
+            <span class="nt-offer-top"><span class="nt-offer-num">20</span><span class="nt-offer-side"><span class="nt-offer-pct">%</span><span class="nt-offer-off">OFF</span></span></span>
+            <span class="nt-offer-desc">Na compra de qualquer produto.</span>
+          </a>
+          <a class="nt-offer is-green" href="#servicos">
+            <span class="nt-offer-top"><span class="nt-offer-num">10</span><span class="nt-offer-side"><span class="nt-offer-pct">%</span><span class="nt-offer-off">OFF</span></span></span>
+            <span class="nt-offer-desc">Em qualquer serviço.</span>
+          </a>
+        </div>
+      </aside>
+      <!-- NATAL:END -->
       <p class="hero-location">Gondomar</p>
       <h1 id="heroLogo"><span class="visually-hidden">São Francisco</span></h1>
       <p class="tagline">Uma barbearia que combina tradição e modernidade.</p>
@@ -607,5 +632,6 @@
 <script src="js/main.js"></script>
 <script src="js/promos.js"></script>
 <script src="js/reviews.js"></script>
+<!-- NATAL:START --><script src="js/natal.js" defer></script><!-- NATAL:END -->
 </body>
 </html>
