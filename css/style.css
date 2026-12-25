@@ -527,7 +527,9 @@ body.entry-locked{overflow:hidden;height:100vh;}
    EQUIPA
    ============================================================ */
 .team-grid{display:grid;gap:20px;grid-template-columns:repeat(2,1fr);}
-@media (min-width:640px){ .team-grid{grid-template-columns:repeat(4,1fr);} }
+@media (min-width:640px){ .team-grid{grid-template-columns:repeat(3,1fr);} }
+/* 3 profissionais: no telemóvel (2 colunas) o último cartão fica centrado, com o mesmo tamanho */
+@media (max-width:639px){ .team-grid{grid-template-columns:repeat(4,1fr);} .team-member{grid-column:span 2;} .team-member:last-child:nth-child(odd){grid-column:2 / span 2;} }
 .team-member{display:block;}
 .team-photo{
   position:relative;aspect-ratio:3/4;border-radius:var(--radius-md);overflow:hidden;
@@ -600,7 +602,7 @@ body.entry-locked{overflow:hidden;height:100vh;}
   padding:24px;position:sticky;top:96px;
 }
 .booking-side h3{font-family:var(--font-display);font-size:20px;text-transform:uppercase;margin-bottom:16px;}
-.barber-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px;}
+.barber-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px;}
 .barber-option{
   display:flex;flex-direction:column;align-items:center;gap:8px;
   background:var(--surface-2);border:1.5px solid var(--line);border-radius:10px;
@@ -1097,7 +1099,7 @@ body.entry-locked{overflow:hidden;height:100vh;}
   .booking-side h3{font-size:clamp(17px,4.6vw,20px);margin-bottom:12px;}
 
   /* profissionais: sempre os 4 lado a lado, sem scroll horizontal */
-  .barber-grid{grid-template-columns:repeat(4,1fr);gap:clamp(5px,2vw,9px);margin-bottom:18px;}
+  .barber-grid{grid-template-columns:repeat(3,1fr);gap:clamp(5px,2vw,9px);margin-bottom:18px;}
   .barber-option{padding:8px 3px;}
   .barber-photo{width:clamp(42px,13vw,56px);height:clamp(42px,13vw,56px);}
   .barber-name{font-size:clamp(9.5px,2.7vw,11.5px);line-height:1.15;}

@@ -128,8 +128,7 @@
   var TEAM = [
     { name: 'Fabrício', photo: 'assets/team/fabricio.webp', calUsername: 'fabricio-barber', calHost: 'cal.eu' },
     { name: 'Vinícius', photo: 'assets/team/vinicius.webp', calUsername: 'vinicius-barber', calHost: 'cal.eu' },
-    { name: 'Ricardo', photo: 'assets/team/ricardo.webp', calUsername: 'ricardo-barber', calHost: 'cal.eu' },
-    { name: 'Souza', photo: 'assets/team/souza.webp', calUsername: 'diogo-sousa', calHost: 'cal.com' }
+    { name: 'Ricardo', photo: 'assets/team/ricardo.webp', calUsername: 'ricardo-barber', calHost: 'cal.eu' }
   ];
 
   /* Nome do serviço (como escrito no site) -> slug do tipo de evento no
@@ -428,11 +427,7 @@
         }
         var calLink = barber.calUsername + '/' + slug;
         if (window.Cal) {
-          if (barber.calHost === 'cal.com' && window.Cal.ns && window.Cal.ns.us) {
-            window.Cal.ns.us('modal', { calLink: calLink });
-          } else {
-            window.Cal('modal', { calLink: calLink });
-          }
+          window.Cal('modal', { calLink: calLink });
         } else {
           window.open('https://www.' + barber.calHost + '/' + calLink, '_blank');
         }

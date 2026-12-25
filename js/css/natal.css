@@ -1,0 +1,360 @@
+/* ============================================================
+   EDIÇÃO ESPECIAL DE NATAL — São Francisco Barbearia
+   ------------------------------------------------------------
+   Ficheiro ADITIVO: não altera nenhum estilo existente em
+   style.css / loja.css / clube.css / promos.css. Só acrescenta
+   decoração (pseudo-elementos, camadas fixas sem cliques) e o
+   banner da campanha.
+
+   COMO DESLIGAR O NATAL (reverter para o site normal):
+   apagar, em cada .html, as linhas marcadas "NATAL" (o <link> a
+   css/natal.css, o <script> js/natal.js e o bloco do banner em
+   index.html). Nada mais foi alterado.
+
+   Paleta: preto / cinza-escuro (já do site), dourado (--brass),
+   vermelho natalício e pequenos apontamentos verdes.
+   ============================================================ */
+
+:root{
+  --nt-red:#C8102E;
+  --nt-red-deep:#8E0B1F;
+  --nt-gold:#D9B477;
+  --nt-gold-hi:#F5E2B0;
+  --nt-green:#1F8A57;
+  --nt-snow:#F5F1E8;
+
+  /* Chapéu de Pai Natal (SVG inline — sem pedidos extra de rede) */
+  --nt-hat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 92'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23E5283F'/%3E%3Cstop offset='1' stop-color='%23A50D24'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 66C16 34 40 12 70 12C90 12 104 24 112 44C100 36 86 36 76 42C64 49 62 60 62 66Z' fill='url(%23r)'/%3E%3Cpath d='M30 62C32 42 46 26 66 22' stroke='%23FF6B7E' stroke-opacity='.35' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Crect x='6' y='60' width='88' height='22' rx='11' fill='%23F5F1E8'/%3E%3Crect x='6' y='72' width='88' height='10' rx='5' fill='%23DDD6C6' opacity='.7'/%3E%3Ccircle cx='108' cy='46' r='11' fill='%23F5F1E8'/%3E%3Ccircle cx='105' cy='43' r='4' fill='%23fff' opacity='.8'/%3E%3C/svg%3E");
+
+  /* Estrela de 4 pontas (brilho dourado) */
+  --nt-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 0C21.5 12 28 18.5 40 20C28 21.5 21.5 28 20 40C18.5 28 12 21.5 0 20C12 18.5 18.5 12 20 0Z' fill='%23F5E2B0'/%3E%3C/svg%3E");
+
+  /* Azevinho (folhas verdes + bagas vermelhas) */
+  --nt-holly:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 60'%3E%3Cpath d='M40 34C30 22 14 20 4 26C10 38 26 42 40 34Z' fill='%231F8A57'/%3E%3Cpath d='M40 34C50 22 66 20 76 26C70 38 54 42 40 34Z' fill='%23187048'/%3E%3Cpath d='M40 34C34 44 36 54 44 58C50 50 48 40 40 34Z' fill='%23239A62'/%3E%3Ccircle cx='38' cy='36' r='6' fill='%23C8102E'/%3E%3Ccircle cx='47' cy='38' r='5.5' fill='%23E5283F'/%3E%3Ccircle cx='42' cy='44' r='5' fill='%23A50D24'/%3E%3Ccircle cx='36' cy='34' r='1.6' fill='%23fff' opacity='.7'/%3E%3C/svg%3E");
+}
+
+/* Luzes: SVG do fio e das lâmpadas (gerados; 3 conjuntos que piscam alternados) */
+:root{
+  --nt-wire:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20160%2030'%3E%3Cpath%20d='M0%203Q40%2026%2080%203Q120%2026%20160%203'%20fill='none'%20stroke='%236b5f4b'%20stroke-width='1.1'/%3E%3Crect%20x='18.4'%20y='10.4'%20width='3.2'%20height='3.4'%20rx='.8'%20fill='%238a7852'/%3E%3Cellipse%20cx='20'%20cy='16.4'%20rx='2.5'%20ry='3.4'%20fill='%232e2a25'/%3E%3Crect%20x='38.4'%20y='13.3'%20width='3.2'%20height='3.4'%20rx='.8'%20fill='%238a7852'/%3E%3Cellipse%20cx='40'%20cy='19.3'%20rx='2.5'%20ry='3.4'%20fill='%232e2a25'/%3E%3Crect%20x='58.4'%20y='10.4'%20width='3.2'%20height='3.4'%20rx='.8'%20fill='%238a7852'/%3E%3Cellipse%20cx='60'%20cy='16.4'%20rx='2.5'%20ry='3.4'%20fill='%232e2a25'/%3E%3Crect%20x='98.4'%20y='10.4'%20width='3.2'%20height='3.4'%20rx='.8'%20fill='%238a7852'/%3E%3Cellipse%20cx='100'%20cy='16.4'%20rx='2.5'%20ry='3.4'%20fill='%232e2a25'/%3E%3Crect%20x='118.4'%20y='13.3'%20width='3.2'%20height='3.4'%20rx='.8'%20fill='%238a7852'/%3E%3Cellipse%20cx='120'%20cy='19.3'%20rx='2.5'%20ry='3.4'%20fill='%232e2a25'/%3E%3Crect%20x='138.4'%20y='10.4'%20width='3.2'%20height='3.4'%20rx='.8'%20fill='%238a7852'/%3E%3Cellipse%20cx='140'%20cy='16.4'%20rx='2.5'%20ry='3.4'%20fill='%232e2a25'/%3E%3C/svg%3E");
+  --nt-set-a:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20160%2030'%3E%3Cdefs%3E%3CradialGradient%20id='g0'%3E%3Cstop%20offset='0'%20stop-color='%23FF3B57'%20stop-opacity='.85'/%3E%3Cstop%20offset='.45'%20stop-color='%23FF3B57'%20stop-opacity='.28'/%3E%3Cstop%20offset='1'%20stop-color='%23FF3B57'%20stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient%20id='g1'%3E%3Cstop%20offset='0'%20stop-color='%23FFD36B'%20stop-opacity='.85'/%3E%3Cstop%20offset='.45'%20stop-color='%23FFD36B'%20stop-opacity='.28'/%3E%3Cstop%20offset='1'%20stop-color='%23FFD36B'%20stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx='20'%20cy='16.4'%20r='8'%20fill='url(%23g0)'/%3E%3Cellipse%20cx='20'%20cy='16.4'%20rx='2.5'%20ry='3.4'%20fill='%23FF3B57'/%3E%3Cellipse%20cx='19.2'%20cy='15.2'%20rx='.8'%20ry='1.2'%20fill='%23fff'%20opacity='.75'/%3E%3Ccircle%20cx='100'%20cy='16.4'%20r='8'%20fill='url(%23g1)'/%3E%3Cellipse%20cx='100'%20cy='16.4'%20rx='2.5'%20ry='3.4'%20fill='%23FFD36B'/%3E%3Cellipse%20cx='99.2'%20cy='15.2'%20rx='.8'%20ry='1.2'%20fill='%23fff'%20opacity='.75'/%3E%3C/svg%3E");
+  --nt-set-b:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20160%2030'%3E%3Cdefs%3E%3CradialGradient%20id='g0'%3E%3Cstop%20offset='0'%20stop-color='%232FD08A'%20stop-opacity='.85'/%3E%3Cstop%20offset='.45'%20stop-color='%232FD08A'%20stop-opacity='.28'/%3E%3Cstop%20offset='1'%20stop-color='%232FD08A'%20stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient%20id='g1'%3E%3Cstop%20offset='0'%20stop-color='%23FF3B57'%20stop-opacity='.85'/%3E%3Cstop%20offset='.45'%20stop-color='%23FF3B57'%20stop-opacity='.28'/%3E%3Cstop%20offset='1'%20stop-color='%23FF3B57'%20stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx='40'%20cy='19.3'%20r='8'%20fill='url(%23g0)'/%3E%3Cellipse%20cx='40'%20cy='19.3'%20rx='2.5'%20ry='3.4'%20fill='%232FD08A'/%3E%3Cellipse%20cx='39.2'%20cy='18.1'%20rx='.8'%20ry='1.2'%20fill='%23fff'%20opacity='.75'/%3E%3Ccircle%20cx='120'%20cy='19.3'%20r='8'%20fill='url(%23g1)'/%3E%3Cellipse%20cx='120'%20cy='19.3'%20rx='2.5'%20ry='3.4'%20fill='%23FF3B57'/%3E%3Cellipse%20cx='119.2'%20cy='18.1'%20rx='.8'%20ry='1.2'%20fill='%23fff'%20opacity='.75'/%3E%3C/svg%3E");
+  --nt-set-c:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20160%2030'%3E%3Cdefs%3E%3CradialGradient%20id='g0'%3E%3Cstop%20offset='0'%20stop-color='%23FFD36B'%20stop-opacity='.85'/%3E%3Cstop%20offset='.45'%20stop-color='%23FFD36B'%20stop-opacity='.28'/%3E%3Cstop%20offset='1'%20stop-color='%23FFD36B'%20stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient%20id='g1'%3E%3Cstop%20offset='0'%20stop-color='%232FD08A'%20stop-opacity='.85'/%3E%3Cstop%20offset='.45'%20stop-color='%232FD08A'%20stop-opacity='.28'/%3E%3Cstop%20offset='1'%20stop-color='%232FD08A'%20stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx='60'%20cy='16.4'%20r='8'%20fill='url(%23g0)'/%3E%3Cellipse%20cx='60'%20cy='16.4'%20rx='2.5'%20ry='3.4'%20fill='%23FFD36B'/%3E%3Cellipse%20cx='59.2'%20cy='15.2'%20rx='.8'%20ry='1.2'%20fill='%23fff'%20opacity='.75'/%3E%3Ccircle%20cx='140'%20cy='16.4'%20r='8'%20fill='url(%23g1)'/%3E%3Cellipse%20cx='140'%20cy='16.4'%20rx='2.5'%20ry='3.4'%20fill='%232FD08A'/%3E%3Cellipse%20cx='139.2'%20cy='15.2'%20rx='.8'%20ry='1.2'%20fill='%23fff'%20opacity='.75'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   1) LUZES DE NATAL — fio pendurado por baixo do cabeçalho
+   (3 camadas com brilho alternado; só opacity = muito leve)
+   ============================================================ */
+.nt-lights{
+  position:fixed;top:76px;left:0;right:0;height:30px;
+  z-index:98;pointer-events:none;overflow:hidden;
+  background:var(--nt-wire) repeat-x 0 0 / 160px 30px;
+}
+.nt-lights i{
+  position:absolute;inset:0;display:block;
+  background-repeat:repeat-x;background-position:0 0;background-size:160px 30px;
+  opacity:.95;will-change:opacity;
+}
+.nt-lights i:nth-child(1){background-image:var(--nt-set-a);animation:nt-twinkle 3.2s ease-in-out infinite;}
+.nt-lights i:nth-child(2){background-image:var(--nt-set-b);animation:nt-twinkle 3.2s ease-in-out -1.07s infinite;}
+.nt-lights i:nth-child(3){background-image:var(--nt-set-c);animation:nt-twinkle 3.2s ease-in-out -2.13s infinite;}
+@keyframes nt-twinkle{0%,100%{opacity:1;}50%{opacity:.28;}}
+@media (max-width:640px){
+  .nt-lights,.nt-lights i{background-size:120px 23px;height:23px;}
+  .nt-lights{height:23px;}
+}
+
+/* ============================================================
+   2) BRILHOS DOURADOS (partículas muito discretas, só transform)
+   ============================================================ */
+.nt-sparkles{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;}
+.nt-sparkles span{
+  position:absolute;top:-24px;left:var(--x);
+  width:var(--s);height:var(--s);
+  background:var(--nt-star) center/contain no-repeat;
+  opacity:0;filter:drop-shadow(0 0 4px rgba(245,226,176,.9));
+  animation:nt-fall var(--d) linear var(--w) infinite;
+}
+.nt-sparkles span:nth-child(3n){background:radial-gradient(circle,#fff6d6 0 28%,rgba(217,180,119,.55) 45%,transparent 70%);filter:none;}
+@keyframes nt-fall{
+  0%{transform:translate3d(0,-4vh,0) rotate(0);opacity:0;}
+  10%{opacity:.85;}
+  85%{opacity:.55;}
+  100%{transform:translate3d(var(--dx),108vh,0) rotate(200deg);opacity:0;}
+}
+
+/* ============================================================
+   3) CHAPÉUS DE PAI NATAL
+   ============================================================ */
+.nt-hat{display:block;pointer-events:none;background:var(--nt-hat) center/contain no-repeat;}
+
+/* 3a) Logo do cabeçalho (todas as páginas) */
+.logo-mark{position:relative;}
+.logo-mark::before{
+  content:'';position:absolute;left:-9px;top:-13px;width:27px;height:21px;
+  background:var(--nt-hat) center/contain no-repeat;
+  transform:rotate(-16deg);pointer-events:none;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));
+}
+
+/* 3b) Logo grande do hero (home) — fica na letra "S" */
+.hero h1{position:relative;}
+.hero:has(.nt-banner) .hero-location{margin-bottom:24px;}
+.hero h1::after{
+  content:'';position:absolute;left:-.14em;top:-.3em;width:.62em;height:.48em;
+  background:var(--nt-hat) center/contain no-repeat;
+  transform:rotate(-14deg);transform-origin:70% 90%;pointer-events:none;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.55));
+  opacity:0;animation:nt-hat-in .7s cubic-bezier(.22,1,.36,1) 1.5s forwards;
+}
+@keyframes nt-hat-in{
+  from{opacity:0;transform:translateY(-.5em) rotate(-30deg);}
+  to{opacity:1;transform:translateY(0) rotate(-14deg);}
+}
+
+/* 3c) Equipa — chapéu no canto superior da foto (não tapa rostos) */
+.team-photo::after{
+  content:'';position:absolute;top:8px;right:8px;width:38px;height:30px;
+  background:var(--nt-hat) center/contain no-repeat;
+  transform:rotate(14deg);pointer-events:none;z-index:3;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));
+}
+
+/* 3d) Promoções (home) — chapéu no canto inferior direito da imagem
+   (os cantos superiores têm texto nas imagens) */
+.promo-card{position:relative;}
+.promo-card-media::after{
+  content:'';position:absolute;right:8px;bottom:8px;width:36px;height:28px;
+  background:var(--nt-hat) center/contain no-repeat;
+  transform:rotate(12deg);pointer-events:none;z-index:3;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));
+}
+/* fita dourada/vermelha/verde no topo de cada cartão */
+.promo-card::before,.promo-detail::before{
+  content:'';position:absolute;left:0;right:0;top:0;height:3px;z-index:4;pointer-events:none;
+  background:linear-gradient(90deg,var(--nt-red),var(--nt-gold) 35%,var(--nt-gold-hi) 50%,var(--nt-gold) 65%,var(--nt-green));
+}
+/* mesmo na página promocoes.html */
+.promo-detail{position:relative;}
+.promo-detail-media{position:relative;}
+.promo-detail-media::after{
+  content:'';position:absolute;right:10px;bottom:10px;width:44px;height:34px;
+  background:var(--nt-hat) center/contain no-repeat;
+  transform:rotate(12deg);pointer-events:none;z-index:3;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));
+}
+
+/* 3e) Título "Promoções da semana" */
+#promocoes .section-head h2::after,
+.shop-hero h1::after{
+  content:'';display:inline-block;vertical-align:.38em;
+  width:.62em;height:.5em;margin-left:.14em;
+  background:var(--nt-hat) center/contain no-repeat;
+  transform:rotate(14deg);pointer-events:none;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));
+}
+
+/* 3f) Planos do clube (Black / Gold) */
+.plan-card{position:relative;}
+.plan-card::after{
+  content:'';position:absolute;top:-6px;right:12px;width:44px;height:34px;
+  background:var(--nt-hat) center/contain no-repeat;
+  transform:rotate(14deg);pointer-events:none;z-index:3;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.6));
+}
+
+/* 3g) Mascote do rodapé — chapéu na cabeça */
+.footer-mascot{position:relative;}
+.footer-mascot::after{
+  content:'';position:absolute;left:50%;top:-4%;width:58%;aspect-ratio:120/92;
+  transform:translateX(-62%) rotate(-12deg);
+  background:var(--nt-hat) center/contain no-repeat;pointer-events:none;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.55));
+}
+
+/* ============================================================
+   4) CANTOS E ÁREAS DE DESTAQUE — brilhos e azevinho
+   ============================================================ */
+#servicos,#equipa,#promocoes,#clube,.produtos-cta{position:relative;}
+.produtos-cta::before,
+#clube::after{
+  content:'';position:absolute;pointer-events:none;
+  background:var(--nt-holly) center/contain no-repeat;
+  opacity:.9;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5));
+}
+.produtos-cta::before{right:14px;top:6px;width:54px;height:40px;transform:rotate(8deg);}
+#clube::after{left:10px;top:14px;width:58px;height:44px;transform:scaleX(-1) rotate(8deg);z-index:2;}
+
+/* estrelinhas a cintilar logo a seguir aos títulos de secção (inline: não saem do ecrã) */
+#servicos .section-head h2::after,
+#equipa .section-head h2::after,
+#agendar .section-head h2::after{
+  content:'';display:inline-block;vertical-align:.5em;
+  width:.34em;height:.34em;margin-left:.16em;
+  background:var(--nt-star) center/contain no-repeat;
+  filter:drop-shadow(0 0 5px rgba(245,226,176,.8));
+  animation:nt-glint 3.6s ease-in-out infinite;pointer-events:none;
+}
+#equipa .section-head h2::after{animation-delay:-1.2s;}
+#agendar .section-head h2::after{animation-delay:-2.4s;}
+@keyframes nt-glint{0%,100%{opacity:.25;transform:scale(.6) rotate(0);}50%{opacity:1;transform:scale(1) rotate(45deg);}}
+
+/* ============================================================
+   5) BANNER DA CAMPANHA (home, dentro do hero)
+   ============================================================ */
+/* dá espaço ao banner por baixo do cabeçalho sem mexer no hero original */
+.hero:has(.nt-banner){padding-top:104px;}
+.nt-banner{
+  position:relative;margin:0 0 26px;padding:24px 26px 22px;
+  border-radius:var(--radius-md,14px);
+  background:
+    radial-gradient(ellipse 60% 120% at 0% 0%,rgba(200,16,46,.30) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 100% at 100% 100%,rgba(217,180,119,.16) 0%,transparent 60%),
+    linear-gradient(135deg,rgba(18,18,19,.90),rgba(10,10,11,.84));
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(217,180,119,.28),inset 0 1px 0 rgba(255,255,255,.06);
+  display:grid;gap:18px 28px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  align-items:center;
+}
+/* moldura dourada em degradê */
+.nt-banner::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:linear-gradient(120deg,var(--nt-gold-hi),var(--nt-gold) 25%,var(--nt-red) 55%,var(--nt-gold) 80%,var(--nt-green));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+/* brilho que respira por trás */
+.nt-banner-glow{
+  position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+  box-shadow:0 0 38px rgba(200,16,46,.45),0 0 70px rgba(217,180,119,.18);
+  opacity:.55;animation:nt-breathe 4.5s ease-in-out infinite;
+}
+@keyframes nt-breathe{0%,100%{opacity:.3;}50%{opacity:.75;}}
+
+.nt-banner > .nt-hat{
+  position:absolute;left:14px;top:-26px;width:58px;height:45px;transform:rotate(-14deg);
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.6));z-index:2;
+}
+.nt-banner > .nt-holly{
+  position:absolute;right:10px;bottom:-14px;width:62px;height:46px;pointer-events:none;
+  background:var(--nt-holly) center/contain no-repeat;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));z-index:2;
+}
+.nt-banner > .nt-star{
+  position:absolute;width:20px;height:20px;pointer-events:none;
+  background:var(--nt-star) center/contain no-repeat;
+  filter:drop-shadow(0 0 6px rgba(245,226,176,.9));
+  animation:nt-glint 3.2s ease-in-out infinite;
+}
+.nt-banner > .nt-star.s1{left:46%;top:10px;}
+.nt-banner > .nt-star.s2{right:22px;top:12px;width:15px;height:15px;animation-delay:-1.4s;}
+.nt-banner > .nt-star.s3{left:14px;bottom:12px;width:13px;height:13px;animation-delay:-2.2s;}
+
+.nt-banner-kicker{
+  display:inline-flex;align-items:center;gap:10px;margin:0 0 10px;
+  font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--nt-gold);
+}
+.nt-banner-kicker::before{content:'';width:22px;height:1px;background:var(--nt-gold);}
+.nt-banner-title{
+  font-family:var(--font-display,'Bebas Neue',Impact,sans-serif);
+  font-weight:400;text-transform:uppercase;letter-spacing:.012em;
+  font-size:clamp(34px,4.3vw,60px);line-height:.96;margin:0;color:var(--paper,#EDEBEB);
+  text-shadow:0 3px 18px rgba(0,0,0,.6);
+  overflow-wrap:break-word;
+}
+.nt-banner-title .nt-red{color:#FF3B57;text-shadow:0 0 22px rgba(255,59,87,.55),0 3px 14px rgba(0,0,0,.6);}
+.nt-banner-title .nt-gold{
+  display:block;margin-top:.08em;
+  background:linear-gradient(100deg,#B98A3E 0%,#F5E2B0 35%,#D9B477 55%,#F5E2B0 75%,#B98A3E 100%) 0 0/220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:nt-shine 6s linear infinite;
+}
+@keyframes nt-shine{to{background-position:-220% 0;}}
+
+.nt-offers{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0;}
+.nt-offer{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;
+  padding:14px 16px 14px;border-radius:12px;color:var(--paper,#EDEBEB);
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+  border:1px solid rgba(217,180,119,.38);
+  transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .25s;
+}
+.nt-offer:hover{transform:translateY(-3px);border-color:var(--nt-gold);box-shadow:0 10px 26px rgba(200,16,46,.28);}
+.nt-offer:focus-visible{outline:2px solid var(--nt-gold);outline-offset:3px;}
+.nt-offer-top{display:flex;align-items:center;gap:6px;line-height:.8;max-width:100%;}
+.nt-offer-side{display:flex;flex-direction:column;align-items:flex-start;gap:6px;}
+.nt-offer-pct{
+  font-family:var(--font-display,'Bebas Neue',Impact,sans-serif);
+  font-size:clamp(30px,3.6vw,52px);line-height:.8;
+  background:linear-gradient(100deg,#B98A3E,#F5E2B0 50%,#D9B477);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.nt-offer-num{
+  font-family:var(--font-display,'Bebas Neue',Impact,sans-serif);
+  font-size:clamp(66px,7.2vw,104px);line-height:.82;letter-spacing:.01em;
+  background:linear-gradient(100deg,#B98A3E 0%,#F5E2B0 30%,#D9B477 50%,#FFF4D2 70%,#B98A3E 100%) 0 0/240% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 14px rgba(0,0,0,.55));
+  animation:nt-shine 6s linear infinite;
+}
+.nt-offer-off{
+  font-family:var(--font-display,'Bebas Neue',Impact,sans-serif);
+  font-size:clamp(20px,2vw,28px);line-height:1;letter-spacing:.06em;color:#fff;
+  background:linear-gradient(180deg,#E5283F,#A50D24);padding:5px 10px 4px;border-radius:6px;
+  box-shadow:0 4px 12px rgba(200,16,46,.5),inset 0 1px 0 rgba(255,255,255,.3);
+}
+.nt-offer-desc{
+  margin-top:8px;font-size:13.5px;font-weight:600;line-height:1.3;color:#E9E3D8;
+}
+.nt-offer.is-green{border-color:rgba(31,138,87,.55);}
+.nt-offer.is-green .nt-offer-off{background:linear-gradient(180deg,#239A62,#156A42);box-shadow:0 4px 12px rgba(31,138,87,.45),inset 0 1px 0 rgba(255,255,255,.3);}
+
+/* tablet */
+@media (max-width:900px){
+  .nt-banner{grid-template-columns:1fr;padding:24px 20px 20px;}
+  .nt-banner-title{font-size:clamp(34px,7.2vw,54px);}
+  .nt-banner > .nt-star.s1{left:auto;right:60px;}
+}
+/* telemóvel — tudo em coluna, sem cortar nada */
+@media (max-width:640px){
+  .hero:has(.nt-banner){padding-top:96px;}
+  .nt-banner{margin-bottom:20px;padding:22px 14px 16px;gap:14px;}
+  .nt-banner > .nt-hat{width:48px;height:37px;left:10px;top:-22px;}
+  .nt-banner-kicker{font-size:10.5px;letter-spacing:.2em;margin-bottom:8px;}
+  .nt-banner-title{font-size:clamp(28px,8.6vw,40px);}
+  .nt-offers{gap:10px;}
+  .nt-offer{padding:10px 10px 12px;border-radius:10px;}
+  .nt-offer-num{font-size:clamp(50px,15vw,70px);}
+  .nt-offer-off{font-size:16px;padding:3px 7px 2px;}
+  .nt-offer-pct{font-size:26px;}
+  .nt-offer-side{gap:4px;}
+  .nt-offer-desc{font-size:11.5px;margin-top:6px;}
+  .nt-banner > .nt-holly{width:46px;height:34px;right:6px;bottom:-12px;}
+  .team-photo::after{width:30px;height:24px;top:6px;right:6px;}
+  .promo-card-media::after{width:28px;height:22px;right:6px;bottom:6px;}
+  .plan-card::after{width:38px;height:29px;}
+  .logo-mark::before{width:23px;height:18px;left:-7px;top:-11px;}
+}
+@media (max-width:340px){
+  .nt-offers{grid-template-columns:1fr;}
+}
+/* ecrãs baixos (portáteis pequenos): banner mais compacto para o hero respirar */
+@media (min-width:901px) and (max-height:780px){
+  .nt-banner{padding:18px 24px 16px;}
+  .nt-banner-title{font-size:clamp(32px,3.6vw,50px);}
+  .nt-offer-num{font-size:clamp(58px,6vw,88px);}
+}
+
+/* ============================================================
+   Acessibilidade / desempenho
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  .nt-sparkles{display:none;}
+  .nt-lights i,.nt-banner-glow,.nt-banner > .nt-star,
+  .nt-banner-title .nt-gold,.nt-offer-num,
+  #servicos .section-head h2::after,#equipa .section-head h2::after,#agendar .section-head h2::after{animation:none !important;}
+  .hero h1::after{animation:none !important;opacity:1;}
+}
+/* sem JS (ou antes de correr) o banner e os chapéus aparecem na mesma;
+   só luzes e brilhos dependem de js/natal.js */
+@media print{.nt-lights,.nt-sparkles{display:none;}}
