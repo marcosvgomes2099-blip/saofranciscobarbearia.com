@@ -23,7 +23,7 @@
       desc: 'Acabamento moderno com transição suave de altura, perfeito para um look atual.',
       checklist: ['Degradê personalizado', 'Linha e acabamento no ponto', 'Estilo e simetria'],
       price: 15,
-      photo: 'assets/services/degrade.webp',
+      photo: 'assets/services/corte_degrade_cliente.webp',
       icon: 'profile'
     },
     {
@@ -50,7 +50,7 @@
       desc: 'Modelagem e acabamento precisos para realçar seu estilo.',
       checklist: ['Contornos bem definidos', 'Barba alinhada e estilosa', 'Toque de elegância'],
       price: 8,
-      photo: 'assets/services/barba.webp',
+      photo: 'assets/services/barba_cliente.webp',
       icon: 'beard'
     },
     {
@@ -68,7 +68,7 @@
       desc: 'Cabelo e barba no mesmo atendimento, garantindo harmonia no visual.',
       checklist: ['Estilo completo', 'Visual mais masculino', 'Praticidade e confiança'],
       price: 18,
-      photo: 'assets/services/corte-barba.webp',
+      photo: 'assets/services/corte_barba_cliente.webp',
       icon: 'scissors-beard'
     },
     {
@@ -505,13 +505,7 @@
     setTimeout(blink, 1500);
   }
 
-  /* ============================================================
-     ENTRY SPLASH — tela de entrada
-     Aproveitamos o clique de entrada (interação real do utilizador)
-     para só então: 1) carregar o vídeo do hero — igual em qualquer
-     ecrã, sem exceção para mobile; 2) inicializar o Cal.com. Nada
-     disto pesa no carregamento inicial da página.
-     ============================================================ */
+  /* ---------- vídeo do hero e Cal.com, logo à entrada ---------- */
   function startHeroVideo() {
     var video = document.getElementById('heroVideo');
     if (!video) return;
@@ -523,66 +517,17 @@
     }
   }
 
-  /* A intro cinematográfica só deve aparecer na primeira visita — depois
-     de o visitante clicar em "Clique para entrar" uma vez, guardamos
-     sf_intro_seen no localStorage e todas as visitas seguintes (recarregar,
-     voltar à home, navegar entre secções, voltar pelo navegador) entram
-     direto no site, sem passar pela intro outra vez. Se o localStorage não
-     estiver disponível (ex.: navegação privada em alguns browsers), a
-     intro simplesmente volta a aparecer sempre — comportamento anterior,
-     sem quebrar nada. */
-  var INTRO_SEEN_KEY = 'sf_intro_seen';
-  function hasSeenIntro() {
-    try {
-      return window.localStorage.getItem(INTRO_SEEN_KEY) === 'true';
-    } catch (e) {
-      return false;
-    }
-  }
-  function markIntroSeen() {
-    try {
-      window.localStorage.setItem(INTRO_SEEN_KEY, 'true');
-    } catch (e) { /* localStorage indisponível: sem problema, seguimos sem gravar */ }
-  }
-
-  function initEntrySplash() {
-    var splash = document.getElementById('entrySplash');
-    var btn = document.getElementById('entryBtn');
-    if (!splash || !btn) return;
-
-    function proceed(withHashScroll) {
-      startHeroVideo();
-      if (window.sfInitCal) window.sfInitCal();
-      if (withHashScroll && window.location.hash) {
-        var target = document.querySelector(window.location.hash);
-        if (target) {
-          window.setTimeout(function () {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 300);
-        }
+  function initPage() {
+    startHeroVideo();
+    if (window.sfInitCal) window.sfInitCal();
+    if (window.location.hash) {
+      var target = document.querySelector(window.location.hash);
+      if (target) {
+        window.setTimeout(function () {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 300);
       }
     }
-
-    /* Já viu a intro antes: entra direto no site normal, sem animação,
-       sem bloquear o scroll e sem mostrar a tela de entrada. */
-    if (hasSeenIntro()) {
-      splash.style.display = 'none';
-      proceed(true);
-      return;
-    }
-
-    document.body.classList.add('entry-locked');
-    function enter() {
-      markIntroSeen();
-      splash.classList.add('is-hidden');
-      document.body.classList.remove('entry-locked');
-      window.setTimeout(function () {
-        splash.style.display = 'none';
-      }, 650);
-      btn.removeEventListener('click', enter);
-      proceed(true);
-    }
-    btn.addEventListener('click', enter);
   }
 
   /* ============================================================
@@ -632,7 +577,7 @@
   }
 
   /* ---------- init ---------- */
-  initEntrySplash();
+  initPage();
   renderServices();
   renderTeamGrid();
   renderBookingList();
