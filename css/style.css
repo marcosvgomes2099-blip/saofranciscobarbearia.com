@@ -351,6 +351,12 @@ body.entry-locked{overflow:hidden;height:100vh;}
   background-clip:text;-webkit-background-clip:text;color:transparent;
   -webkit-text-stroke:1px rgba(0,0,0,0.5);
   filter:drop-shadow(0 6px 18px rgba(0,0,0,0.6));
+  opacity:0;transform:translateY(-90px) rotate(-10deg);
+  animation:dropIn .75s var(--ease) forwards;
+}
+@keyframes dropIn{
+  60%{opacity:1;}
+  100%{opacity:1;transform:translateY(0) rotate(0);}
 }
 .hero p.tagline{
   max-width:520px;font-size:18px;color:#D3CCC2;margin-bottom:32px;
