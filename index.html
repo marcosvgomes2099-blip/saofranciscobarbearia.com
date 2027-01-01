@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Black+Ops+One&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20270101e">
+<link rel="stylesheet" href="css/style.css?v=20270101f">
 <link rel="stylesheet" href="css/reviews.css">
 <link rel="stylesheet" href="css/cart.css">
 <script type="application/ld+json">
@@ -74,6 +74,17 @@
     <p class="entry-splash-tagline">A experiência que você merece.</p>
   </div>
 </div>
+
+<!-- segurança: a introdução nunca pode ficar presa, mesmo que js/main.js falhe ou esteja desatualizado -->
+<script>
+  setTimeout(function () {
+    var s = document.getElementById('entrySplash');
+    if (!s || s.classList.contains('is-hidden') || s.style.display === 'none') return;
+    s.classList.add('is-hidden');
+    document.body.classList.remove('entry-locked');
+    setTimeout(function () { s.style.display = 'none'; }, 650);
+  }, 4500);
+</script>
 
 <!-- Cal.com embed script: abre o calendário de marcação dentro do próprio site (modal).
      A função Cal() é definida já (custo zero, não faz pedidos de rede), mas o
@@ -599,7 +610,7 @@
 </footer>
 
 <script src="js/cart.js"></script>
-<script src="js/main.js?v=20270101e"></script>
+<script src="js/main.js?v=20270101f"></script>
 <script src="js/promos.js"></script>
 <script src="js/reviews.js"></script>
 </body>
