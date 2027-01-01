@@ -23,7 +23,7 @@
       desc: 'Acabamento moderno com transição suave de altura, perfeito para um look atual.',
       checklist: ['Degradê personalizado', 'Linha e acabamento no ponto', 'Estilo e simetria'],
       price: 15,
-      photo: 'assets/services/degrade.webp',
+      photo: 'assets/services/corte_degrade_cliente.webp',
       icon: 'profile'
     },
     {
@@ -50,7 +50,7 @@
       desc: 'Modelagem e acabamento precisos para realçar seu estilo.',
       checklist: ['Contornos bem definidos', 'Barba alinhada e estilosa', 'Toque de elegância'],
       price: 8,
-      photo: 'assets/services/barba.webp',
+      photo: 'assets/services/barba_cliente.webp',
       icon: 'beard'
     },
     {
@@ -68,7 +68,7 @@
       desc: 'Cabelo e barba no mesmo atendimento, garantindo harmonia no visual.',
       checklist: ['Estilo completo', 'Visual mais masculino', 'Praticidade e confiança'],
       price: 18,
-      photo: 'assets/services/corte-barba.webp',
+      photo: 'assets/services/corte_barba_cliente.webp',
       icon: 'scissors-beard'
     },
     {
@@ -126,10 +126,25 @@
 
   /* ---------- DADOS: equipa ---------- */
   var TEAM = [
-    { name: 'Fabrício', photo: 'assets/team/fabricio.webp', calUsername: 'fabricio-barber', calHost: 'cal.eu' },
-    { name: 'Vinícius', photo: 'assets/team/vinicius.webp', calUsername: 'vinicius-barber', calHost: 'cal.eu' },
-    { name: 'Ricardo', photo: 'assets/team/ricardo.webp', calUsername: 'ricardo-barber', calHost: 'cal.eu' },
-    { name: 'Souza', photo: 'assets/team/souza.webp', calUsername: 'diogo-sousa', calHost: 'cal.com' }
+    { name: 'Fabrício', photo: 'assets/team/fabricio-cartaz.webp', avatar: 'assets/team/fabricio-rosto.webp', calUsername: 'fabricio-barber', calHost: 'cal.eu' },
+    { name: 'Vinícius', photo: 'assets/team/vinicius-cartaz.webp', avatar: 'assets/team/vinicius-rosto.webp', calUsername: 'vinicius-barber', calHost: 'cal.eu' },
+    { name: 'Ricardo', photo: 'assets/team/ricardo-cartaz.webp', avatar: 'assets/team/ricardo-rosto.webp', calUsername: 'ricardo-barber', calHost: 'cal.eu' },
+    /* Kelven usa cal.com e tem endereços próprios: só os serviços desta lista têm marcação online */
+    { name: 'Kelven', photo: 'assets/team/kelven-cartaz.webp', avatar: 'assets/team/kelven-rosto.webp', calUsername: 'kelven-saofrancisco', calHost: 'cal.com',
+      slugs: {
+        'Corte Social': 'corte-social',
+        'Corte Degradê': 'secret',
+        'Corte + Barba': 'corte-barba',
+        'Corte + Pêra e Bigode': '15min',
+        'Corte + Pera e Bigode': '15min',
+        'Corte + Sobrancelha': 'corte-sobrancelha',
+        'Corte + Lavagem': '30min',
+        'Corte + Pigmentação': 'corte-pigmentacao',
+        'Corte + Hidratação Profunda': 'corte-hidratacao',
+        'Corte + Hidratação': 'corte-hidratacao',
+        'Acabamento': 'acabamento',
+        'Barboterapia': 'barboterapia'
+      } }
   ];
 
   /* Nome do serviço (como escrito no site) -> slug do tipo de evento no
@@ -223,17 +238,26 @@
 
   /* ============================================================
      SERVIÇOS — renderiza os cards reais em HTML/CSS
+     Na home mostramos só 4 (os mais representativos); a lista completa
+     continua disponível em "Marcar horário" (ver BOOKING_SERVICES) —
+     nada é removido, só a home fica mais objetiva.
      ============================================================ */
+  var HOMEPAGE_SERVICE_KEYS = ['Corte Degradê', 'Corte + Barba', 'Barba', 'Corte + Hidratação'];
   function renderServices() {
     var grid = document.getElementById('servicesGrid');
     if (!grid) return;
-    var html = FEATURED_SERVICES.map(function (s) {
+    var homepageServices = HOMEPAGE_SERVICE_KEYS
+      .map(function (key) {
+        return FEATURED_SERVICES.filter(function (s) { return s.key === key; })[0];
+      })
+      .filter(Boolean);
+    var html = homepageServices.map(function (s) {
       var checklist = s.checklist.map(function (item) {
         return '<li>' + item + '</li>';
       }).join('');
       return (
         '<a class="service-card" href="#agendar" data-service-key="' + s.key + '" aria-label="Marcar: ' + s.title + '">' +
-          '<div class="service-photo"><img src="' + s.photo + '" alt="' + s.title + '" loading="lazy" width="600" height="800"></div>' +
+          '<div class="service-photo"><img src="' + s.photo + '" alt="' + s.title + ' — São Francisco Barbearia" loading="lazy" width="600" height="800"></div>' +
           '<div class="service-body">' +
             '<div class="service-top">' +
               '<h3>' + s.title + '</h3>' +
@@ -262,9 +286,7 @@
       return (
         '<a class="team-member" href="#agendar" aria-label="Marcar com ' + m.name + '">' +
           '<div class="team-photo">' +
-            '<img src="' + m.photo + '" alt="' + m.name + '" loading="lazy" width="480" height="600">' +
-            '<span class="team-photo-scrim"></span>' +
-            '<span class="team-photo-caption"><strong>' + m.name + '</strong><em>Barbeiro</em></span>' +
+            '<img src="' + m.photo + '" alt="' + m.name + ', barbeiro da São Francisco Barbearia" loading="lazy" width="900" height="1125">' +
           '</div>' +
         '</a>'
       );
@@ -298,7 +320,7 @@
     grid.innerHTML = TEAM.map(function (m, i) {
       return (
         '<button type="button" class="barber-option" data-barber-index="' + i + '" aria-pressed="false">' +
-          '<span class="barber-photo"><img src="' + m.photo + '" alt="' + m.name + '" loading="lazy" width="120" height="120"></span>' +
+          '<span class="barber-photo"><img src="' + m.avatar + '" alt="' + m.name + '" loading="lazy" width="120" height="120"></span>' +
           '<span class="barber-name">' + m.name + '</span>' +
         '</button>'
       );
@@ -412,18 +434,18 @@
           showWarning('Para marcar online, escolhe apenas 1 serviço de cada vez (o calendário só marca um serviço por horário). Para combinar vários serviços, usa o WhatsApp.');
           return;
         }
-        var slug = SERVICE_SLUGS[summary.names[0]];
+        var slug = (barber.slugs || SERVICE_SLUGS)[summary.names[0]];
         if (!slug) {
-          showWarning('Não consegui encontrar este serviço online. Marca pelo WhatsApp, por favor.');
+          showWarning(barber.slugs
+            ? 'O ' + barber.name + ' não tem este serviço online. Marca pelo WhatsApp, por favor.'
+            : 'Não consegui encontrar este serviço online. Marca pelo WhatsApp, por favor.');
           return;
         }
         var calLink = barber.calUsername + '/' + slug;
-        if (window.Cal) {
-          if (barber.calHost === 'cal.com' && window.Cal.ns && window.Cal.ns.us) {
-            window.Cal.ns.us('modal', { calLink: calLink });
-          } else {
-            window.Cal('modal', { calLink: calLink });
-          }
+        if (barber.calHost === 'cal.com') {
+          window.open('https://cal.com/' + calLink, '_blank');
+        } else if (window.Cal) {
+          window.Cal('modal', { calLink: calLink });
         } else {
           window.open('https://www.' + barber.calHost + '/' + calLink, '_blank');
         }
@@ -519,22 +541,120 @@
     }
   }
 
+  /* A intro cinematográfica só deve aparecer na primeira visita — depois
+     de o visitante clicar em "Clique para entrar" uma vez, guardamos
+     sf_intro_seen no localStorage e todas as visitas seguintes (recarregar,
+     voltar à home, navegar entre secções, voltar pelo navegador) entram
+     direto no site, sem passar pela intro outra vez. Se o localStorage não
+     estiver disponível (ex.: navegação privada em alguns browsers), a
+     intro simplesmente volta a aparecer sempre — comportamento anterior,
+     sem quebrar nada. */
+  var INTRO_SEEN_KEY = 'sf_intro_seen';
+  var INTRO_AUTO_MS = 3800; /* duração da introdução, em milissegundos */
+  function hasSeenIntro() {
+    try {
+      return window.localStorage.getItem(INTRO_SEEN_KEY) === 'true';
+    } catch (e) {
+      return false;
+    }
+  }
+  function markIntroSeen() {
+    try {
+      window.localStorage.setItem(INTRO_SEEN_KEY, 'true');
+    } catch (e) { /* localStorage indisponível: sem problema, seguimos sem gravar */ }
+  }
+
   function initEntrySplash() {
     var splash = document.getElementById('entrySplash');
     var btn = document.getElementById('entryBtn');
     if (!splash || !btn) return;
+
+    function proceed(withHashScroll) {
+      startHeroVideo();
+      if (window.sfInitCal) window.sfInitCal();
+      if (withHashScroll && window.location.hash) {
+        var target = document.querySelector(window.location.hash);
+        if (target) {
+          window.setTimeout(function () {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 300);
+        }
+      }
+    }
+
+    /* Já viu a intro antes: entra direto no site normal, sem animação,
+       sem bloquear o scroll e sem mostrar a tela de entrada. */
+    if (hasSeenIntro()) {
+      splash.style.display = 'none';
+      proceed(true);
+      return;
+    }
+
     document.body.classList.add('entry-locked');
+    var entered = false;
+    var autoTimer;
     function enter() {
+      if (entered) return; /* transição só uma vez */
+      entered = true;
+      window.clearTimeout(autoTimer);
+      markIntroSeen();
       splash.classList.add('is-hidden');
       document.body.classList.remove('entry-locked');
       window.setTimeout(function () {
         splash.style.display = 'none';
       }, 650);
       btn.removeEventListener('click', enter);
-      startHeroVideo();
-      if (window.sfInitCal) window.sfInitCal();
+      proceed(true);
     }
     btn.addEventListener('click', enter);
+    /* entra sozinho quando a animação termina; o botão serve para saltar */
+    autoTimer = window.setTimeout(enter, INTRO_AUTO_MS);
+  }
+
+  /* ============================================================
+     CLUBE — sequência de entrada (título, frase, cards, botão)
+     ao entrar no viewport, uma única vez. Mesma abordagem já usada
+     na secção de Avaliações (ver js/reviews.js).
+     ============================================================ */
+  function initClubReveal() {
+    var section = document.getElementById('clube');
+    if (!section) return;
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            section.classList.add('is-visible');
+            observer.unobserve(section);
+          }
+        });
+      }, { threshold: 0.2 });
+      observer.observe(section);
+    } else {
+      section.classList.add('is-visible');
+    }
+  }
+
+  /* ============================================================
+     PRODUTOS CTA — sequência de entrada (título, frase, botão)
+     ao entrar no viewport, uma única vez. Mesma abordagem já usada
+     nas secções de Avaliações e Clube.
+     ============================================================ */
+  function initProdutosCtaReveal() {
+    var section = document.querySelector('.produtos-cta');
+    if (!section) return;
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            section.classList.add('is-visible');
+            observer.unobserve(section);
+          }
+        });
+      }, { threshold: 0.3 });
+      observer.observe(section);
+    } else {
+      section.classList.add('is-visible');
+    }
   }
 
   /* ---------- init ---------- */
@@ -545,6 +665,8 @@
   renderBarberPicker();
   initBookingLogic();
   initClubToggle();
+  initClubReveal();
+  initProdutosCtaReveal();
   initNewsletter();
   initMascotBlink();
 })();
