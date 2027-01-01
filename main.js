@@ -541,27 +541,12 @@
     }
   }
 
-  /* A intro cinematográfica só deve aparecer na primeira visita — depois
-     de o visitante clicar em "Clique para entrar" uma vez, guardamos
-     sf_intro_seen no localStorage e todas as visitas seguintes (recarregar,
-     voltar à home, navegar entre secções, voltar pelo navegador) entram
-     direto no site, sem passar pela intro outra vez. Se o localStorage não
-     estiver disponível (ex.: navegação privada em alguns browsers), a
-     intro simplesmente volta a aparecer sempre — comportamento anterior,
-     sem quebrar nada. */
-  var INTRO_SEEN_KEY = 'sf_intro_seen';
+  /* A introdução aparece sempre que o cliente abre o site. Só é saltada
+     quando ele volta à página principal a partir de outra página do site
+     (loja, clube, promoções). */
   var INTRO_AUTO_MS = 3400; /* duração da introdução, em milissegundos */
-  function hasSeenIntro() {
-    try {
-      return window.localStorage.getItem(INTRO_SEEN_KEY) === 'true';
-    } catch (e) {
-      return false;
-    }
-  }
-  function markIntroSeen() {
-    try {
-      window.localStorage.setItem(INTRO_SEEN_KEY, 'true');
-    } catch (e) { /* localStorage indisponível: sem problema, seguimos sem gravar */ }
+  function cameFromOwnSite() {
+    return document.referrer.indexOf(window.location.origin + '/') === 0;
   }
 
   function initEntrySplash() {
@@ -582,9 +567,9 @@
       }
     }
 
-    /* Já viu a intro antes: entra direto no site normal, sem animação,
+    /* Navegação dentro do site: entra direto, sem animação,
        sem bloquear o scroll e sem mostrar a tela de entrada. */
-    if (hasSeenIntro()) {
+    if (cameFromOwnSite()) {
       splash.style.display = 'none';
       proceed(true);
       return;
@@ -597,7 +582,6 @@
       if (entered) return; /* transição só uma vez */
       entered = true;
       window.clearTimeout(autoTimer);
-      markIntroSeen();
       splash.classList.add('is-hidden');
       document.body.classList.remove('entry-locked');
       window.setTimeout(function () {
