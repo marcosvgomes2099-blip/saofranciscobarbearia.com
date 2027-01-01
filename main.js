@@ -126,11 +126,11 @@
 
   /* ---------- DADOS: equipa ---------- */
   var TEAM = [
-    { name: 'Fabrício', photo: 'fabricio-cartaz.webp', avatar: 'fabricio-rosto.webp', calUsername: 'fabricio-barber', calHost: 'cal.eu' },
+    { name: 'Fabrício', photo: 'fabricio-cartaz-2.webp', avatar: 'fabricio-rosto-2.webp', calUsername: 'fabricio-barber', calHost: 'cal.eu' },
     { name: 'Vinícius', photo: 'vinicius-cartaz.webp', avatar: 'vinicius-rosto.webp', calUsername: 'vinicius-barber', calHost: 'cal.eu' },
     { name: 'Ricardo', photo: 'ricardo-cartaz.webp', avatar: 'ricardo-rosto.webp', calUsername: 'ricardo-barber', calHost: 'cal.eu' },
     /* Kelven usa cal.com e tem endereços próprios: só os serviços desta lista têm marcação online */
-    { name: 'Kelven', photo: 'kelven-cartaz.webp', avatar: 'kelven-rosto.webp', calUsername: 'kelven-saofrancisco', calHost: 'cal.com',
+    { name: 'Kelven', photo: 'kelven-cartaz-2.webp', avatar: 'kelven-rosto-2.webp', calUsername: 'kelven-saofrancisco', calHost: 'cal.com',
       slugs: {
         'Corte Social': 'corte-social',
         'Corte Degradê': 'secret',
@@ -544,7 +544,7 @@
   /* A introdução aparece sempre que o cliente abre o site. Só é saltada
      quando ele volta à página principal a partir de outra página do site
      (loja, clube, promoções). */
-  var INTRO_AUTO_MS = 2400; /* duração da introdução, em milissegundos */
+  var INTRO_AUTO_MS = 1900; /* duração da introdução, em milissegundos */
   function cameFromOwnSite() {
     return document.referrer.indexOf(window.location.origin + '/') === 0;
   }
