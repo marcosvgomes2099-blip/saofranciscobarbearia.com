@@ -550,7 +550,7 @@
      intro simplesmente volta a aparecer sempre — comportamento anterior,
      sem quebrar nada. */
   var INTRO_SEEN_KEY = 'sf_intro_seen';
-  var INTRO_AUTO_MS = 3800; /* duração da introdução, em milissegundos */
+  var INTRO_AUTO_MS = 3400; /* duração da introdução, em milissegundos */
   function hasSeenIntro() {
     try {
       return window.localStorage.getItem(INTRO_SEEN_KEY) === 'true';
@@ -566,8 +566,8 @@
 
   function initEntrySplash() {
     var splash = document.getElementById('entrySplash');
-    var btn = document.getElementById('entryBtn');
-    if (!splash || !btn) return;
+
+    if (!splash) return;
 
     function proceed(withHashScroll) {
       startHeroVideo();
@@ -603,11 +603,9 @@
       window.setTimeout(function () {
         splash.style.display = 'none';
       }, 650);
-      btn.removeEventListener('click', enter);
       proceed(true);
     }
-    btn.addEventListener('click', enter);
-    /* entra sozinho quando a animação termina; o botão serve para saltar */
+    /* entra sozinho quando a animação termina */
     autoTimer = window.setTimeout(enter, INTRO_AUTO_MS);
   }
 
