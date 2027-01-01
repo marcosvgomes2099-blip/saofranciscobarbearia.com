@@ -544,7 +544,7 @@
   /* A introdução aparece sempre que o cliente abre o site. Só é saltada
      quando ele volta à página principal a partir de outra página do site
      (loja, clube, promoções). */
-  var INTRO_AUTO_MS = 3400; /* duração da introdução, em milissegundos */
+  var INTRO_AUTO_MS = 2400; /* duração da introdução, em milissegundos */
   function cameFromOwnSite() {
     return document.referrer.indexOf(window.location.origin + '/') === 0;
   }
